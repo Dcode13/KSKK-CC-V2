@@ -1336,6 +1336,11 @@ revoke execute on function public.kirim_notif(uuid[], text, text, text, text) fr
 revoke execute on function public.pengguna_peran(text, int) from authenticated;
 revoke execute on function public.pengguna_opd(int) from authenticated;
 revoke execute on function public.pastikan_tidak_terkunci(int) from authenticated;
+-- Secret key (service_role) dipakai rute server /api/masuk dan /api/pengguna. Proyek Supabase baru
+-- tidak lagi memberi hak baca/tulis tabel baru ke service_role secara otomatis, jadi diberikan di sini.
+grant select, insert, update, delete on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
 
 do $$
 begin
